@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    // WHERE to put compiled JavaScript files
+    "outDir": "./dist",
+
+    // WHERE the source TypeScript files live
+    "rootDir": "./src",
+
+    // Use modern JavaScript features
+    "target": "ES2022",
+    "module": "commonjs",
+    "lib": ["ES2022"],
+
+    // STRICT MODE — catches bugs at compile time, not runtime
+    // This is like having a spell-checker that also checks grammar
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+
+    // Better debugging experience
+    "sourceMap": true,
+    "declaration": true,
+
+    // Module resolution (how TypeScript finds imported files)
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Skip type-checking node_modules (speeds up compilation)
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "tests"]
+}

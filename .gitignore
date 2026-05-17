@@ -1,0 +1,42 @@
+# ============================================
+# .gitignore — Tells Git which files to IGNORE
+# ============================================
+# WHY: Some files should NEVER be committed:
+# - node_modules/ = downloaded libraries (huge, reproducible)
+# - .env = secrets like passwords and API keys
+# - dist/ = compiled output (can be rebuilt)
+
+# Dependencies (downloaded packages — never commit these)
+node_modules/
+
+# Build output (compiled TypeScript → JavaScript)
+dist/
+build/
+
+# Environment variables (SECRETS live here — NEVER commit)
+.env
+.env.local
+.env.production
+
+# IDE settings (personal preferences, not project code)
+.vscode/
+.idea/
+
+# OS-generated files (junk files your OS creates)
+.DS_Store
+Thumbs.db
+
+# Test coverage reports (generated, not source code)
+coverage/
+
+# Log files (runtime output, not source code)
+*.log
+logs/
+
+# Docker volumes (local data, not source code)
+docker-data/
+
+# Terraform state (contains secrets and infrastructure details)
+*.tfstate
+*.tfstate.backup
+.terraform/

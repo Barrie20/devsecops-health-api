@@ -1,0 +1,32 @@
+{
+  "name": "devsecops-health-api",
+  "version": "1.0.0",
+  "description": "Production-grade health check microservice with DevSecOps best practices",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "lint": "eslint src/ --ext .ts",
+    "lint:fix": "eslint src/ --ext .ts --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "security:audit": "npm audit --audit-level=moderate",
+    "security:scan": "trivy fs --severity HIGH,CRITICAL .",
+    "docker:build": "docker build -t health-api -f docker/Dockerfile .",
+    "docker:run": "docker run -p 3000:3000 health-api"
+  },
+  "keywords": [
+    "health-check",
+    "microservice",
+    "devsecops",
+    "monitoring"
+  ],
+  "author": "Alpha",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
